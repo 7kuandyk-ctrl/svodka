@@ -512,7 +512,9 @@ $("va").addEventListener("click",e=>{if(e.target.closest("[data-close]"))vaClose
 $("vaMic").addEventListener("click",listen);
 $("vaF").addEventListener("submit",e=>{e.preventDefault();const v=$("vaIn").value;$("vaIn").value="";handle(v)});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("va").hidden)vaClose()});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});}
 }
 </script>
 </body>
