@@ -160,6 +160,42 @@ details.hi{border-color:rgba(197,162,83,.7)}
 .steps input:checked+span{color:var(--mute);text-decoration:line-through}
 ul.warn li::marker{content:"! ";color:var(--c);font-weight:700}
 .reset{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;margin-right:8px;font-size:14px}
+
+/* кадры дня и фото */
+.reel{margin-top:22px}
+.reel h2{font-size:17px;display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--ink)}
+.reel h2::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 4px rgba(224,69,58,.18);animation:rec 1.6s ease-in-out infinite}
+@keyframes rec{50%{opacity:.35}}
+.frames{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 4px 8px;margin-inline:-4px;scrollbar-width:none}
+.frames::-webkit-scrollbar{display:none}
+.fr{flex:none;width:min(260px,72vw);scroll-snap-align:start;text-align:left;border:1px solid var(--line);border-top:3px solid var(--c);background:var(--card);color:var(--ink);border-radius:12px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.fr:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.fr .cap{padding:10px 12px 12px;font-size:14px;line-height:1.35}
+.fr .cap b{display:block;font:600 12px Inter,sans-serif;color:var(--c);margin-bottom:3px}
+.fr .cap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+.ph{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(150deg,var(--navy),var(--deep));overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 6px;font:500 11px Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.ph.fb .ornb{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px;opacity:.75}
+.ph.fb .bi{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:#e8d6a8;background:rgba(255,255,255,.04)}
+.ph.fb .bi .ic{width:30px;height:30px}
+.ph.fb .dm{position:absolute;left:10px;top:8px;font:600 11px Inter,sans-serif;letter-spacing:.04em;color:#b9cde8;text-transform:uppercase}
+.ph.fb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+summary .ph{grid-column:1/-1;border-radius:10px;margin:-2px 0 10px}
+details .ph img{transition:transform .4s}details[open] .ph img{transform:scale(1.02)}
+/* плавающие кнопки */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:20}
+.fab button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(6,26,61,.35);transition:opacity .25s,transform .25s}
+.fab button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.fab .ic{width:24px;height:24px}
+#toTop{opacity:0;transform:translateY(10px);pointer-events:none}
+#toTop.on{opacity:1;transform:none;pointer-events:auto}
+#fabR.spin .ic{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);max-width:min(88vw,420px);background:var(--deep);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:21}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){#toast{left:16px;right:84px;transform:translateY(20px);max-width:none}#toast.on{transform:none}}
+@media(prefers-reduced-motion:reduce){.reel h2::before,#fabR.spin .ic{animation:none}}
 </style>
 </head>
 <body>
@@ -177,9 +213,10 @@ ul.warn li::marker{content:"! ";color:var(--c);font-weight:700}
   <div class="chips" id="bar" role="toolbar" aria-label="Категории"></div>
   <div class="row2"><input id="q" type="search" placeholder="Поиск: ФАТФ, крипта, указ…" aria-label="Поиск"><div class="seg" role="group" aria-label="Вид"><button id="v-day" type="button">По дням</button><button id="v-blk" type="button">По блокам</button></div></div>
 </div></nav>
-<main class="band"><div class="wrap"><p id="off" hidden></p></div><div class="wrap" id="list"><p id="status">Загружаю ленту…</p></div></main>
+<main class="band" id="top-anchor"><div class="wrap"><p id="off" hidden></p></div><div class="wrap" id="list"><p id="status">Загружаю ленту…</p></div></main>
 <footer class="band" style="padding-top:38px"><svg class="orn" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="km2" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 0V-6C0-13 9-15 12-10C14-6.5 10.5-3.5 8-5.5C6.3-7 7.5-9.5 9.5-8.5M0-6C0-13-9-15-12-10C-14-6.5-10.5-3.5-8-5.5C-6.3-7-7.5-9.5-9.5-8.5" transform="translate(24 21)" fill="none" stroke="#c5a253" stroke-width="1.5" stroke-linecap="round"/><path d="M0 24.5H48" stroke="#c5a253" stroke-width="1"/><rect x="-2" y="20" width="4" height="4" transform="rotate(45 0 22)" fill="#c5a253"/><rect x="46" y="20" width="4" height="4" transform="rotate(45 48 22)" fill="#c5a253"/></pattern></defs><rect width="100%" height="100%" fill="url(#km2)"/></svg><div class="wrap"><b style="color:#e8d6a8;font-weight:600">Для личного пользования.</b> Лента обновляется автоматически раз в день. Краткая суть подготовлена с помощью ИИ по официальным публикациям: перед использованием в работе сверяйтесь с первоисточником по ссылке.</div></footer>
 
+<div class="fab"><button id="toTop" type="button" aria-label="Вернуться в начало" title="В начало"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="fabR" type="button" aria-label="Обновить сводку" title="Обновить сводку"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const G={president:"Глава государства",laws:"Законы и НПА",afm:"АФМ",reg:"Финрегуляторы"};
@@ -200,6 +237,18 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){r
 try{seen=JSON.parse(localStorage.getItem("afm-seen")||"{}")}catch(e){}
 try{grp=localStorage.getItem("afm-grp")||"all";view=localStorage.getItem("afm-view")||"day"}catch(e){}
 
+
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const okImg=u=>/^https:\/\//.test(u||"");
+function fb(i){return `<span class="ph fb"><span class="dm">${esc(host(i.url)||i.source||"")}</span><span class="bi">${ico(i.group)}</span><svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`}
+function photo(i,force){
+  if(okImg(i.image))return `<span class="ph"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(i.id)}"><span class="cr">${esc(i.imageCredit||("Фото: "+host(i.image)))}</span></span>`;
+  return force?fb(i):"";
+}
+function reel(f){
+  const r=f.slice(0,10);if(r.length<2)return "";
+  return `<section class="reel"><h2>Кадры дня</h2><div class="frames">${r.map(i=>`<button class="fr g-${esc(i.group)}" data-go="${esc(i.id)}" type="button">${photo(i,1)}<span class="cap"><b>${esc(G[i.group]||i.group)} · ${esc(fmtS(i.date))}</b><span>${esc(i.title)}</span></span></button>`).join("")}</div></section>`;
+}
 function chips(){
   const c={all:items.length};for(const i of items)c[i.group]=(c[i.group]||0)+1;
   c.inv=guides.length;
@@ -222,7 +271,7 @@ function render(){
   }else{
     const by={};for(const i of f)(by[i.date]=by[i.date]||[]).push(i);
     const days=Object.keys(by).sort().reverse();
-    $("list").innerHTML=days.length?days.map(d=>`<section class="day"><h2>${d===today?"Сегодня":esc(fmt(d))}<small>${d===today?esc(fmt(d))+" · ":""}${by[d].length}</small></h2>${by[d].map(i=>card(i,0)).join("")}</section>`).join(""):none;
+    $("list").innerHTML=(days.length&&!ql&&grp==="all"?reel(f):"")+(days.length?days.map(d=>`<section class="day"><h2>${d===today?"Сегодня":esc(fmt(d))}<small>${d===today?esc(fmt(d))+" · ":""}${by[d].length}</small></h2>${by[d].map(i=>card(i,0)).join("")}</section>`).join(""):none);
   }
   bindOpen();
 }
@@ -236,7 +285,7 @@ function card(i,showDate){
   const full=String(i.full||"").trim();
   const fullHtml=full.split(/\n\s*\n/).map(b=>b.startsWith("## ")?`<h4>${esc(b.slice(3))}</h4>`:`<p>${esc(b).replace(/\n/g,"<br>")}</p>`).join("");
   const ex=exp.has(i.id);
-  return `<details data-id="${esc(i.id)}" class="g-${esc(i.group)} ${seen[i.id]?"":"new"} ${hi?"hi":""}"${opened.has(i.id)?" open":""}><summary><span class="av">${ico(i.group)}</span><span class="meta"><b>${esc(G[i.group]||i.group)}</b>${showDate?" · "+esc(fmtS(i.date)):""}${hi?'<em class="imp">важно</em>':""}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></summary><div class="body">
+  return `<details data-id="${esc(i.id)}" class="g-${esc(i.group)} ${seen[i.id]?"":"new"} ${hi?"hi":""}"${opened.has(i.id)?" open":""}><summary>${photo(i,0)}<span class="av">${ico(i.group)}</span><span class="meta"><b>${esc(G[i.group]||i.group)}</b>${showDate?" · "+esc(fmtS(i.date)):""}${hi?'<em class="imp">важно</em>':""}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></summary><div class="body">
 ${i.message?`<div class="msg"><span class="lbl">Главный посыл</span><p>${esc(i.message)}</p></div>`:""}
 ${qs.length?`<div class="qs">${qs.map(x=>`<blockquote><p>${esc(x.text)}</p>${x.who?`<cite>${esc(x.who)}</cite>`:""}</blockquote>`).join("")}</div>`:""}
 ${i.why?`<p class="why"><b>Почему важно для АФМ:</b> ${esc(i.why)}</p>`:""}
@@ -275,7 +324,7 @@ if(ci&&ci.items){items=ci.items;guides=(cg&&cg.guides)||[];chips();stats();rende
 addEventListener("offline",()=>offline("Нет сети. Показаны последние сохранённые данные."));
 addEventListener("online",()=>offline(""));
 async function pull(manual){
-  const b=$("refresh");if(manual){b.disabled=true;b.textContent="Обновляю…"}
+  const b=$("refresh");const before=new Set(items.map(x=>x.id));let res=null;if(manual){b.disabled=true;b.textContent="Обновляю…"}
   try{
     const [ri,rg]=await Promise.all(["data/items.json","data/guides.json"].map(u=>fetch(u+"?t="+Date.now(),{cache:"no-store"})));
     if(!ri.ok||!rg.ok)throw 0;
@@ -283,13 +332,23 @@ async function pull(manual){
     items.sort((a,b)=>b.date.localeCompare(a.date)||(a.impact==="high"?-1:0)-(b.impact==="high"?-1:0));
     save("afm-cache-items",{at:Date.now(),items});save("afm-cache-guides",{at:Date.now(),guides});
     offline("");chips();stats();render();
+    res={n:items.length,had:before.size,fresh:items.filter(x=>!before.has(x.id)).length};
   }catch(e){
     const c=load("afm-cache-items");
     if(c)offline("Нет сети. Показаны сохранённые данные от "+new Date(c.at).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+".");
     else $("status").textContent="Нет сети, а сохранённых данных пока нет. Откройте приложение один раз с интернетом.";
   }
   if(manual){b.disabled=false;b.textContent="Обновить"}
+  return res;
 }
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)}
+const nw=n=>n%10===1&&n%100!==11?"новый материал":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"новых материала":"новых материалов");
+$("fabR").addEventListener("click",async()=>{const b=$("fabR");if(b.classList.contains("spin"))return;b.classList.add("spin");const t0=Date.now();const r=await pull(true);await new Promise(z=>setTimeout(z,Math.max(0,700-(Date.now()-t0))));b.classList.remove("spin");
+  toast(r?(r.fresh&&r.had?`Сводка обновлена: ${r.fresh} ${nw(r.fresh)}`:"Сводка обновлена, всё актуально · "+r.n+" в ленте"):"Нет сети. Показаны сохранённые данные")});
+$("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+const tt2=()=>$("toTop").classList.toggle("on",scrollY>500);addEventListener("scroll",tt2,{passive:true});tt2();
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const d=$("list").querySelector(`details[data-id="${CSS.escape(b.dataset.go)}"]`);if(!d)return;d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})});
+$("list").addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.fb)return;const i=items.find(x=>x.id===im.dataset.fb);if(i)im.closest(".ph").outerHTML=im.closest(".fr")?fb(i):"";},true);
 $("refresh").addEventListener("click",()=>pull(true));
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull(false)});
 pull(false);
