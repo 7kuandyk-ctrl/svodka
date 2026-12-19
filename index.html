@@ -246,6 +246,7 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 .va-f{display:flex;gap:6px}.va-f input{flex:1;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 .va-f button{width:48px;border:1px solid var(--gold);background:var(--navy);color:#fff;border-radius:10px;font-size:18px}
 @media(prefers-reduced-motion:reduce){.va.listening .va-ring{animation:none;opacity:.8}}
+.va-ai{display:block;text-align:center;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;font-weight:600;text-decoration:none}.va-ai small{display:block;font-weight:400;font-size:12px;color:#b9cde8}
 </style>
 </head>
 <body>
@@ -269,6 +270,7 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 <div class="fab"><button id="fabV" type="button" aria-label="Голосовой помощник" title="Голосовой помощник"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="toTop" type="button" aria-label="Вернуться в начало" title="В начало"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="fabR" type="button" aria-label="Обновить сводку" title="Обновить сводку"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button></div><div id="va" class="va" hidden role="dialog" aria-modal="true" aria-labelledby="vaT"><div class="va-bd" data-close></div><div class="va-sh">
 <div class="va-hd"><b id="vaT">Голосовой помощник</b><button class="va-x" data-close type="button" aria-label="Закрыть">✕</button></div>
 <button id="vaMic" class="va-mic" type="button" aria-label="Нажмите и говорите"><span class="va-ring"></span><span class="va-ring r2"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<a class="va-ai" href="https://claude.ai/artifact/DUJvBNtMSnRoKZYqLbK4af" target="_blank" rel="noopener">💬 Свободная беседа с ИИ <small>откроется в Claude, кнопка «Беседа»</small></a>
 <p id="vaSt" class="va-st">Нажмите на микрофон и скажите, например: «Что нового сегодня?»</p>
 <p id="vaYou" class="va-you" hidden></p>
 <div id="vaOut" class="va-out" aria-live="polite"></div>
