@@ -246,7 +246,34 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 .va-f{display:flex;gap:6px}.va-f input{flex:1;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 .va-f button{width:48px;border:1px solid var(--gold);background:var(--navy);color:#fff;border-radius:10px;font-size:18px}
 @media(prefers-reduced-motion:reduce){.va.listening .va-ring{animation:none;opacity:.8}}
-.va-ai{display:block;text-align:center;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;font-weight:600;text-decoration:none}.va-ai small{display:block;font-weight:400;font-size:12px;color:#b9cde8}
+.va-ai{display:block;width:100%;text-align:center;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;font-weight:600;font-size:16px;text-decoration:none}.va-ai small{display:block;font-weight:400;font-size:12px;color:#b9cde8}
+#fabC{background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;border-color:var(--gold)}
+.ch{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg)}
+.ch[hidden],.ch [hidden]{display:none!important}
+.ch-hd{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;border-bottom:2px solid var(--gold)}
+.ch-hd b{flex:1;font-size:17px}.ch-hd b small{display:block;font-weight:400;font-size:12px;color:#b9cde8}
+.ch-hd button{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;font-size:18px}
+.ch-warn{margin:0;padding:7px 12px;font-size:12.5px;line-height:1.35;background:rgba(197,162,83,.14);color:var(--ink);border-bottom:1px solid var(--line)}
+.ch-log{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 4px;display:flex;flex-direction:column;gap:10px}
+.ch-m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.ch-m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.ch-m.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-bottom-left-radius:4px}
+.ch-m.a p{margin:0 0 7px}.ch-m.a p:last-child{margin:0}.ch-m.a ul,.ch-m.a ol{margin:0 0 7px;padding-left:20px}.ch-m.a li{margin:2px 0}
+.ch-m.e{align-self:center;background:transparent;color:var(--mute);font-size:13px;text-align:center}
+.ch-m .src{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px}.ch-m .src a{display:block;color:var(--sky,#2a7fc9);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-m .say{float:right;margin:-4px -6px 0 6px;border:0;background:none;font-size:15px;min-width:32px;min-height:32px;color:var(--mute)}
+.ch-m.wait::after{content:"";display:inline-block;width:8px;height:8px;margin-left:4px;border-radius:50%;background:var(--gold);animation:chp 1s infinite alternate}
+@keyframes chp{from{opacity:.2}to{opacity:1}}
+.ch-hi{color:var(--mute);font-size:14px;text-align:center;margin:auto 10px}.ch-hi .va-q{justify-content:center;margin-top:10px}
+.ch-op{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 12px 0;font-size:13.5px;color:var(--mute)}.ch-op label{display:flex;align-items:center;gap:5px;min-height:32px}
+.ch-f{display:flex;gap:6px;align-items:flex-end;padding:6px 10px calc(env(safe-area-inset-bottom) + 8px)}
+.ch-f textarea{flex:1;min-height:44px;max-height:130px;resize:none;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.ch-f button{width:46px;height:46px;flex:none;border:1px solid var(--gold);background:var(--navy);color:#fff;border-radius:12px;font-size:18px;display:grid;place-items:center}
+.ch-f button.mic{background:var(--card);color:var(--navy)}.ch.listening .ch-f button.mic{background:#c0392b;color:#fff;border-color:#c0392b}
+.ch-set{padding:14px;overflow-y:auto}.ch-set h3{margin:0 0 6px;font-size:17px}.ch-set p{margin:0 0 10px;font-size:14px;color:var(--mute);line-height:1.4}
+.ch-set label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.ch-set input{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.ch-set .row{display:flex;gap:8px;margin-top:14px}.ch-set .row button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--gold);background:var(--navy);color:#fff;font-size:15px;font-weight:600}.ch-set .row button.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+#chSetSt{margin-top:10px;font-weight:600}
 </style>
 </head>
 <body>
@@ -267,10 +294,25 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 <main class="band" id="top-anchor"><div class="wrap"><p id="off" hidden></p></div><div class="wrap" id="list"><p id="status">Загружаю ленту…</p></div></main>
 <footer class="band" style="padding-top:38px"><svg class="orn" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="km2" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 0V-6C0-13 9-15 12-10C14-6.5 10.5-3.5 8-5.5C6.3-7 7.5-9.5 9.5-8.5M0-6C0-13-9-15-12-10C-14-6.5-10.5-3.5-8-5.5C-6.3-7-7.5-9.5-9.5-8.5" transform="translate(24 21)" fill="none" stroke="#c5a253" stroke-width="1.5" stroke-linecap="round"/><path d="M0 24.5H48" stroke="#c5a253" stroke-width="1"/><rect x="-2" y="20" width="4" height="4" transform="rotate(45 0 22)" fill="#c5a253"/><rect x="46" y="20" width="4" height="4" transform="rotate(45 48 22)" fill="#c5a253"/></pattern></defs><rect width="100%" height="100%" fill="url(#km2)"/></svg><div class="wrap"><b style="color:#e8d6a8;font-weight:600">Для личного пользования.</b> Лента обновляется автоматически раз в день. Краткая суть подготовлена с помощью ИИ по официальным публикациям: перед использованием в работе сверяйтесь с первоисточником по ссылке.</div></footer>
 
-<div class="fab"><button id="fabV" type="button" aria-label="Голосовой помощник" title="Голосовой помощник"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="toTop" type="button" aria-label="Вернуться в начало" title="В начало"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="fabR" type="button" aria-label="Обновить сводку" title="Обновить сводку"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button></div><div id="va" class="va" hidden role="dialog" aria-modal="true" aria-labelledby="vaT"><div class="va-bd" data-close></div><div class="va-sh">
+<div class="fab"><button id="fabC" type="button" aria-label="Беседа с ИИ" title="Беседа с ИИ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></button><button id="fabV" type="button" aria-label="Голосовой помощник" title="Голосовой помощник"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="toTop" type="button" aria-label="Вернуться в начало" title="В начало"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="fabR" type="button" aria-label="Обновить сводку" title="Обновить сводку"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button></div><div id="ch" class="ch" hidden role="dialog" aria-modal="true" aria-labelledby="chT">
+<div class="ch-hd"><b id="chT">Беседа с ИИ<small id="chSub">Claude · учитывает сводку и памятки</small></b><button id="chNew" type="button" title="Новая беседа" aria-label="Новая беседа">⟲</button><button id="chCfg" type="button" title="Настройки" aria-label="Настройки">⚙</button><button id="chX" type="button" aria-label="Закрыть">✕</button></div>
+<p class="ch-warn">⚠ Не сообщайте сведения из материалов дел: ФИО, номера дел, содержание протоколов (ст. 201 УПК РК). Общие вопросы — можно.</p>
+<div id="chSet" class="ch-set" hidden>
+<h3>Подключение ИИ</h3>
+<p>Введите один раз адрес вашего сервера на Vercel и пароль, который вы задали там в APP_PASSWORD. Они хранятся только на этом телефоне.</p>
+<label for="chUrl">Адрес сервера</label><input id="chUrl" type="url" inputmode="url" placeholder="https://svodka-….vercel.app" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="chPw">Пароль</label><input id="chPw" type="password" autocomplete="current-password" placeholder="ваш пароль">
+<div class="row"><button id="chSave" type="button">Сохранить и проверить</button><button id="chBack" type="button" class="sec">Назад</button></div>
+<p id="chSetSt" aria-live="polite"></p>
+</div>
+<div id="chLog" class="ch-log" aria-live="polite"></div>
+<div class="ch-op" id="chOp"><label><input type="checkbox" id="chVoice"> Отвечать голосом</label><label id="chLoopL"><input type="checkbox" id="chLoop"> Голосовой диалог</label><label><input type="checkbox" id="chWeb"> Искать в интернете</label></div>
+<form id="chF" class="ch-f"><button type="button" id="chMic" class="mic" aria-label="Сказать голосом"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="chIn" rows="1" placeholder="Спросите что угодно…" enterkeyhint="send"></textarea><button type="submit" id="chSend" aria-label="Отправить">➤</button></form>
+</div>
+<div id="va" class="va" hidden role="dialog" aria-modal="true" aria-labelledby="vaT"><div class="va-bd" data-close></div><div class="va-sh">
 <div class="va-hd"><b id="vaT">Голосовой помощник</b><button class="va-x" data-close type="button" aria-label="Закрыть">✕</button></div>
 <button id="vaMic" class="va-mic" type="button" aria-label="Нажмите и говорите"><span class="va-ring"></span><span class="va-ring r2"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-<a class="va-ai" href="https://claude.ai/artifact/DUJvBNtMSnRoKZYqLbK4af" target="_blank" rel="noopener">💬 Свободная беседа с ИИ <small>откроется в Claude, кнопка «Беседа»</small></a>
+<button class="va-ai" id="vaChat" type="button">💬 Беседа с ИИ <small>свободный разговор голосом или текстом</small></button>
 <p id="vaSt" class="va-st">Нажмите на микрофон и скажите, например: «Что нового сегодня?»</p>
 <p id="vaYou" class="va-you" hidden></p>
 <div id="vaOut" class="va-out" aria-live="polite"></div>
@@ -514,6 +556,100 @@ $("va").addEventListener("click",e=>{if(e.target.closest("[data-close]"))vaClose
 $("vaMic").addEventListener("click",listen);
 $("vaF").addEventListener("submit",e=>{e.preventDefault();const v=$("vaIn").value;$("vaIn").value="";handle(v)});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("va").hidden)vaClose()});
+/* ===== Беседа с ИИ (через ваш сервер на Vercel; ключ ИИ хранится только там) ===== */
+const CH={K:"afm-ai",H:"afm-chat2",O:"afm-chat-opt",busy:false,ctl:null,rec:null,listening:false,fromVoice:false};
+const chCfg=()=>{try{return JSON.parse(localStorage.getItem(CH.K))||{}}catch(_){return{}}};
+let chHist=(()=>{try{return JSON.parse(localStorage.getItem(CH.H))||[]}catch(_){return[]}})();
+const chSaveH=()=>{chHist=chHist.slice(-30);try{localStorage.setItem(CH.H,JSON.stringify(chHist))}catch(_){}};
+const chOpt=(()=>{try{return JSON.parse(localStorage.getItem(CH.O))||{voice:false,loop:false,web:true}}catch(_){return{voice:false,loop:false,web:true}}})();
+["voice","loop","web"].forEach(k=>{const el=$("ch"+k[0].toUpperCase()+k.slice(1));el.checked=!!chOpt[k];el.addEventListener("change",()=>{chOpt[k]=el.checked;localStorage.setItem(CH.O,JSON.stringify(chOpt));if(k==="loop"&&el.checked){$("chVoice").checked=chOpt.voice=true;localStorage.setItem(CH.O,JSON.stringify(chOpt))}if(k==="voice"&&!el.checked&&synth)synth.cancel()})});
+if(!SR)$("chLoopL").hidden=true;
+function md(t){
+  const lines=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n");let h="",list=null;
+  const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  for(const l of lines){const ul=l.match(/^\s*[-•*]\s+(.*)/),ol=l.match(/^\s*\d+[.)]\s+(.*)/);
+    if(ul||ol){const tg=ul?"ul":"ol";if(list!==tg){close();h+=`<${tg}>`;list=tg}h+=`<li>${(ul||ol)[1]}</li>`}
+    else{close();if(l.trim())h+=`<p>${l.replace(/^#+\s*/,"")}</p>`}}
+  close();return h;
+}
+const plain=t=>String(t||"").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").replace(/^\s*[-•*]\s+/gm,"").replace(/https?:\/\/\S+/g,"");
+function chBubble(m,i){
+  const d=document.createElement("div");d.className="ch-m "+(m.role==="user"?"u":m.role==="err"?"e":"a");
+  if(m.role==="user"||m.role==="err")d.textContent=m.content;
+  else{d.innerHTML=(synth?`<button class="say" type="button" data-say="${i}" aria-label="Озвучить">🔊</button>`:"")+md(m.content)+
+    ((m.src||[]).length?`<div class="src">Источники:${m.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("")}</div>`:"")}
+  return d;
+}
+function chRender(){
+  const L=$("chLog");L.innerHTML="";
+  if(!chHist.length){L.innerHTML=`<div class="ch-hi"><p>Задайте любой вопрос — по закону, сводке, тактике следственных действий или просто поговорите. Можно голосом: нажмите микрофон.</p><div class="va-q"><button type="button" data-ask="Что самое важное в сводке за последние дни для следователя АФМ?">Главное за неделю</button><button type="button" data-ask="Какие сроки задержания подозреваемого по УПК РК и что нужно успеть сделать?">Сроки задержания</button><button type="button" data-ask="Как грамотно спланировать допрос свидетеля по делу об отмывании денег?">План допроса</button><button type="button" data-ask="Какие признаки дропперской схемы стоит проверить в банковских выписках?">Дропперы</button></div></div>`;return}
+  chHist.forEach((m,i)=>L.appendChild(chBubble(m,i)));L.scrollTop=L.scrollHeight;
+}
+function chSpeak(text,after){
+  if(!synth){after&&after();return}
+  synth.cancel();const parts=(spoken(plain(text)).match(/[^.!?…\n]+[.!?…]*\s*/g)||[]).reduce((a,s)=>{if(a.length&&(a[a.length-1]+s).length<220)a[a.length-1]+=s;else a.push(s);return a},[]).filter(x=>x.trim());
+  parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.lang="ru-RU";if(VA.voice)u.voice=VA.voice;u.rate=1.04;if(k===parts.length-1)u.onend=()=>after&&after();synth.speak(u)});
+  if(!parts.length)after&&after();
+}
+const ERR={bad_password:"Неверный пароль. Откройте ⚙ и проверьте.",not_configured:"Сервер ещё не настроен: в Vercel не заданы ANTHROPIC_API_KEY и APP_PASSWORD.",key:"Ключ ИИ на сервере недействителен. Создайте новый в console.anthropic.com и замените в Vercel.",rate_limited:"Слишком много запросов или закончился баланс. Подождите минуту или проверьте баланс в console.anthropic.com.",overloaded:"ИИ сейчас перегружен. Попробуйте через минуту.",refusal:"ИИ отказался отвечать на этот запрос. Переформулируйте.",bad_request:"Запрос не принят. Начните новую беседу (⟲).",network:"Сервер не достучался до ИИ. Попробуйте ещё раз.",server:"Ошибка на сервере. Попробуйте ещё раз."};
+async function chAsk(q){
+  q=String(q||"").trim();if(!q||CH.busy)return;
+  const c=chCfg();if(!c.url||!c.pw){chSettings(true);return}
+  chHist.push({role:"user",content:q});chSaveH();chRender();
+  const msgs=chHist.filter(m=>m.role==="user"||m.role==="assistant").slice(-16).map(m=>({role:m.role,content:m.content}));
+  const L=$("chLog"),b=document.createElement("div");b.className="ch-m a wait";L.appendChild(b);L.scrollTop=L.scrollHeight;
+  CH.busy=true;CH.ctl=new AbortController();$("chSend").textContent="■";$("chSend").setAttribute("aria-label","Остановить");
+  let text="",src=[],err=null;const show=()=>{b.innerHTML=md(text);L.scrollTop=L.scrollHeight};
+  try{
+    const r=await fetch(c.url.replace(/\/+$/,"")+"/api/chat",{method:"POST",headers:{"content-type":"application/json","x-app-key":c.pw},body:JSON.stringify({messages:msgs,web:$("chWeb").checked}),signal:CH.ctl.signal});
+    if(!r.ok){let j={};try{j=await r.json()}catch(_){}throw new Error(j.error||"server")}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
+    for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let n;
+      while((n=buf.indexOf("\n"))>=0){const line=buf.slice(0,n);buf=buf.slice(n+1);if(!line.trim())continue;let o;try{o=JSON.parse(line)}catch(_){continue}
+        if(o.t){text+=o.t;b.classList.remove("wait");show()}else if(o.s==="search"&&!text){b.textContent="Ищу в интернете…"}else if(o.reset){text=""}else if(o.src)src=o.src;else if(o.err)err=o.err}}
+  }catch(e){err=e.name==="AbortError"?(text?null:"abort"):(e.message in ERR?e.message:(navigator.onLine?"server":"offline"))}
+  CH.busy=false;CH.ctl=null;$("chSend").textContent="➤";$("chSend").setAttribute("aria-label","Отправить");
+  if(text){chHist.push({role:"assistant",content:text,src});}
+  if(err&&err!=="abort")chHist.push({role:"err",content:err==="offline"?"Нет интернета. Беседа с ИИ работает только онлайн.":(ERR[err]||ERR.server)});
+  if(!text&&err!=="abort"){const u=chHist.map(m=>m.role).lastIndexOf("user");if(u>=0&&err)chHist.splice(u,1),$("chIn").value=q}
+  chSaveH();chRender();
+  if(text&&$("chVoice").checked)chSpeak(text,()=>{if(CH.fromVoice&&$("chLoop").checked&&!$("ch").hidden)chListen()});
+}
+function chListen(){
+  if(CH.listening){CH.rec&&CH.rec.stop();return}
+  synth&&synth.cancel();
+  if(!SR){$("chIn").focus();toast("Нажмите значок микрофона на клавиатуре и диктуйте");return}
+  const r=new SR();CH.rec=r;r.lang="ru-RU";r.interimResults=true;let fin="",any="";
+  r.onstart=()=>{CH.listening=true;$("ch").classList.add("listening");$("chIn").placeholder="Слушаю…"};
+  r.onresult=e=>{let s2="";for(const x of e.results)s2+=x[0].transcript;any=s2;$("chIn").value=s2;if(e.results[e.results.length-1].isFinal)fin=s2};
+  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Нет доступа к микрофону. Разрешите его в настройках или диктуйте с клавиатуры")};
+  r.onend=()=>{CH.listening=false;$("ch").classList.remove("listening");$("chIn").placeholder="Спросите что угодно…";const y=(fin||any).trim();if(y){$("chIn").value="";CH.fromVoice=true;chAsk(y)}};
+  try{r.start()}catch(_){toast("Микрофон занят, попробуйте ещё раз")}
+}
+function chSettings(on){$("chSet").hidden=!on;$("chLog").hidden=$("chOp").hidden=$("chF").hidden=on;if(on){const c=chCfg();$("chUrl").value=c.url||"";$("chPw").value=c.pw||"";$("chSetSt").textContent="";setTimeout(()=>$(c.url?"chPw":"chUrl").focus(),50)}}
+async function chCheck(){
+  let url=$("chUrl").value.trim(),pw=$("chPw").value;if(url&&!/^https?:\/\//.test(url))url="https://"+url;url=url.replace(/\/api\/chat\/?$/,"").replace(/\/+$/,"");
+  const st=$("chSetSt");if(!url||!pw){st.textContent="Заполните оба поля.";return}
+  st.textContent="Проверяю…";
+  try{const r=await fetch(url+"/api/chat",{method:"POST",headers:{"content-type":"application/json","x-app-key":pw},body:JSON.stringify({ping:true})});let j={};try{j=await r.json()}catch(_){}
+    if(r.ok&&j.ok){localStorage.setItem(CH.K,JSON.stringify({url,pw}));st.textContent="✅ Подключено. Можно общаться.";setTimeout(()=>{chSettings(false);chRender();$("chIn").focus()},700)}
+    else st.textContent="❌ "+(ERR[j.error]||("Сервер ответил ошибкой "+r.status+". Проверьте адрес."))}
+  catch(_){st.textContent="❌ Не удалось связаться с сервером. Проверьте адрес и интернет."}
+}
+function chOpen(){vaClose();$("ch").hidden=false;document.body.style.overflow="hidden";const c=chCfg();chSettings(!c.url||!c.pw);if(c.url&&c.pw){chRender();}
+  if(synth&&!VA.warm){VA.warm=1;const u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u)}}
+function chClose(){$("ch").hidden=true;document.body.style.overflow="";synth&&synth.cancel();CH.rec&&CH.listening&&CH.rec.stop()}
+$("fabC").addEventListener("click",chOpen);$("vaChat").addEventListener("click",chOpen);
+$("chX").addEventListener("click",chClose);
+$("chCfg").addEventListener("click",()=>chSettings($("chSet").hidden));$("chBack").addEventListener("click",()=>{if(chCfg().url){chSettings(false);chRender()}else chClose()});
+$("chSave").addEventListener("click",chCheck);$("chPw").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chCheck()}});
+$("chNew").addEventListener("click",()=>{if(CH.busy)CH.ctl.abort();synth&&synth.cancel();chHist=[];chSaveH();chRender()});
+$("chMic").addEventListener("click",chListen);
+$("chF").addEventListener("submit",e=>{e.preventDefault();if(CH.busy){CH.ctl.abort();return}const v=$("chIn").value;$("chIn").value="";$("chIn").style.height="";CH.fromVoice=false;chAsk(v)});
+$("chIn").addEventListener("input",e=>{const t=e.target;t.style.height="";t.style.height=Math.min(t.scrollHeight,130)+"px"});
+$("chIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!/iPhone|iPad|Android/i.test(navigator.userAgent)){e.preventDefault();$("chF").requestSubmit()}});
+$("chLog").addEventListener("click",e=>{const a=e.target.closest("[data-ask]");if(a){CH.fromVoice=false;chAsk(a.dataset.ask);return}const s=e.target.closest("[data-say]");if(s){const m=chHist[+s.dataset.say];if(m)chSpeak(m.content)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ch").hidden)chClose()});
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});}
