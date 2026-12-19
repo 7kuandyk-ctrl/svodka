@@ -205,6 +205,20 @@ details .ph img{transition:transform .4s}details[open] .ph img{transform:scale(1
 .ava-ph .ic{width:26px;height:26px}.ava-ph small{font:600 9px Inter,sans-serif;letter-spacing:.02em}
 .ava.has .ava-ph{display:none}.ava img[hidden]{display:none}
 @media(max-width:600px){.ava{width:58px;height:58px}.ava-ph small{font-size:8px}header h1{font-size:24px}.brand{gap:10px}.brand svg{width:48px!important;height:48px!important}}
+
+/* фото новости — почти невидимым фоном */
+details:not(.guide){position:relative;overflow:hidden;isolation:isolate}
+.bgl{position:absolute;inset:0;z-index:-1;pointer-events:none;display:block}
+.bgl img{width:100%;height:100%;object-fit:cover;opacity:.11;filter:saturate(.6)}
+.bgl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--card) 18%,color-mix(in srgb,var(--card) 55%,transparent) 70%,transparent)}
+:root:not([data-theme=light]) .bgl img{opacity:.16}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .bgl img{opacity:.11}}
+details[open] .bgl img{opacity:.07}
+.bgl.fbk{background:radial-gradient(120% 90% at 100% 0%,var(--t),transparent 60%)}
+.bgl.fbk::after{display:none}
+.bgl.fbk>.ic{position:absolute;right:-18px;top:-14px;width:140px;height:140px;color:var(--c);opacity:.10;stroke-width:1.1}
+.bgl.fbk .ornb{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px;opacity:.14}
+details[open] .bgl.fbk>.ic{opacity:.05}
 </style>
 </head>
 <body>
@@ -254,6 +268,11 @@ function photo(i,force){
   if(okImg(i.image))return `<span class="ph"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(i.id)}"><span class="cr">${esc(i.imageCredit||("Фото: "+host(i.image)))}</span></span>`;
   return force?fb(i):"";
 }
+
+function bg(i){
+  if(okImg(i.image))return `<span class="bgl" aria-hidden="true"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bg="1"></span>`;
+  return `<span class="bgl fbk" aria-hidden="true">${ico(i.group)}<svg class="ornb" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`;
+}
 function reel(f){
   const r=f.slice(0,10);if(r.length<2)return "";
   return `<section class="reel"><h2>Кадры дня</h2><div class="frames">${r.map(i=>`<button class="fr g-${esc(i.group)}" data-go="${esc(i.id)}" type="button">${photo(i,1)}<span class="cap"><b>${esc(G[i.group]||i.group)} · ${esc(fmtS(i.date))}</b><span>${esc(i.title)}</span></span></button>`).join("")}</div></section>`;
@@ -294,7 +313,7 @@ function card(i,showDate){
   const full=String(i.full||"").trim();
   const fullHtml=full.split(/\n\s*\n/).map(b=>b.startsWith("## ")?`<h4>${esc(b.slice(3))}</h4>`:`<p>${esc(b).replace(/\n/g,"<br>")}</p>`).join("");
   const ex=exp.has(i.id);
-  return `<details data-id="${esc(i.id)}" class="g-${esc(i.group)} ${seen[i.id]?"":"new"} ${hi?"hi":""}"${opened.has(i.id)?" open":""}><summary>${photo(i,0)}<span class="av">${ico(i.group)}</span><span class="meta"><b>${esc(G[i.group]||i.group)}</b>${showDate?" · "+esc(fmtS(i.date)):""}${hi?'<em class="imp">важно</em>':""}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></summary><div class="body">
+  return `<details data-id="${esc(i.id)}" class="g-${esc(i.group)} ${seen[i.id]?"":"new"} ${hi?"hi":""}"${opened.has(i.id)?" open":""}><summary>${bg(i)}<span class="av">${ico(i.group)}</span><span class="meta"><b>${esc(G[i.group]||i.group)}</b>${showDate?" · "+esc(fmtS(i.date)):""}${hi?'<em class="imp">важно</em>':""}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></summary><div class="body">
 ${i.message?`<div class="msg"><span class="lbl">Главный посыл</span><p>${esc(i.message)}</p></div>`:""}
 ${qs.length?`<div class="qs">${qs.map(x=>`<blockquote><p>${esc(x.text)}</p>${x.who?`<cite>${esc(x.who)}</cite>`:""}</blockquote>`).join("")}</div>`:""}
 ${i.why?`<p class="why"><b>Почему важно для АФМ:</b> ${esc(i.why)}</p>`:""}
@@ -356,7 +375,7 @@ $("fabR").addEventListener("click",async()=>{const b=$("fabR");if(b.classList.co
 $("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 const tt2=()=>$("toTop").classList.toggle("on",scrollY>500);addEventListener("scroll",tt2,{passive:true});tt2();
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const d=$("list").querySelector(`details[data-id="${CSS.escape(b.dataset.go)}"]`);if(!d)return;d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})});
-$("list").addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.fb)return;const i=items.find(x=>x.id===im.dataset.fb);if(i)im.closest(".ph").outerHTML=im.closest(".fr")?fb(i):"";},true);
+$("list").addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.bg){const l=im.closest(".bgl"),d=im.closest("details");const i=d&&items.find(x=>x.id===d.dataset.id);if(l&&i)l.outerHTML=bg({...i,image:""});return}if(im.tagName!=="IMG"||!im.dataset.fb)return;const i=items.find(x=>x.id===im.dataset.fb);if(i)im.closest(".ph").outerHTML=im.closest(".fr")?fb(i):"";},true);
 
 const AV="afm-avatar";
 function showAva(d){const im=$("avaImg");if(d){im.src=d;im.hidden=false;$("ava").classList.add("has")}else{im.hidden=true;im.removeAttribute("src");$("ava").classList.remove("has")}}
