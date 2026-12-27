@@ -204,13 +204,15 @@ summary .ph{grid-column:1/-1;border-radius:10px;margin:-2px 0 10px}
 header .top{position:relative;z-index:1}
 .me{position:absolute;right:0;bottom:0}
 .fig{position:absolute;right:0;bottom:-1px;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.fig canvas{display:block;height:230px;aspect-ratio:2/3;opacity:0;transform-origin:50% 100%;transition:opacity 300ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 0 10px rgba(143,184,226,.35))}
+.fig canvas{display:block;height:290px;aspect-ratio:2/3;opacity:0;transform-origin:50% 100%;transition:opacity 300ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 0 10px rgba(143,184,226,.35))}
 .fig.on canvas{opacity:1}
 @media(prefers-reduced-motion:no-preference){.fig:active canvas{transform:scale(.97)}}
 .fig:focus-visible{outline:3px solid #5cc3ec;outline-offset:-2px;border-radius:12px}
-@media(min-width:601px){header .top{position:static}header .me{bottom:-28px}header p,header .brand{padding-right:160px}}
-@media(min-width:601px) and (max-width:900px){.fig canvas{height:176px}header .me{right:-14px}}
-@media(max-width:600px){header .me{position:relative;flex:none;width:66px;align-self:stretch}.fig{right:auto;left:50%;transform:translateX(-50%);bottom:-26px}.fig canvas{height:148px}}
+@media(min-width:601px){header .top{position:static}header .me{bottom:-28px}header p,header .brand{padding-right:190px}}
+@media(min-width:601px) and (max-width:900px){.fig canvas{height:220px}header .me{right:-22px}}
+@media(max-width:600px){header .top{min-height:172px}header .me{position:relative;flex:none;width:78px;align-self:stretch}.fig{right:auto;left:50%;transform:translateX(-50%);bottom:-26px}.fig canvas{height:200px}}
+@media(max-width:350px){header .me{width:62px}.fig canvas{height:166px}header h1{font-size:20px}}
+@media(min-width:601px){#today{position:relative;z-index:2}}
 .foot{display:flex;gap:16px;align-items:center}
 .ava{position:relative;width:76px;height:76px;border-radius:50%;flex:none;cursor:pointer;padding:3px;background:conic-gradient(from 210deg,#c5a253,#f3e2b0,#c5a253,#8a6a22,#c5a253);box-shadow:0 0 0 4px rgba(197,162,83,.15),0 8px 20px rgba(0,0,0,.35)}
 .ava:focus-within{outline:3px solid var(--sky);outline-offset:3px}
