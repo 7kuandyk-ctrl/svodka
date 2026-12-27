@@ -100,11 +100,11 @@ cite{display:block;margin-top:6px;font:500 13px Inter,sans-serif;color:var(--mut
 .full p{margin:0 0 10px}
 .note{font-size:13px;color:var(--mute)}
 
-.g-president{--c:light-dark(#9a7420,#e2c37a);--t:light-dark(#fbf3df,#2a2310)}
-.g-laws{--c:light-dark(#0a7fb5,#62c9f2);--t:light-dark(#e2f3fb,#0c2a40)}
-.g-afm{--c:light-dark(#2a4bb8,#9db2ff);--t:light-dark(#e8ecfb,#17224a)}
-.g-reg{--c:light-dark(#0f7f7a,#5fd3c9);--t:light-dark(#e0f4f2,#0b2c2b)}
-.g-all{--c:light-dark(#0a2a5e,#b9cde8);--t:var(--ice)}
+.g-president{--k:#805f18;--c:light-dark(#9a7420,#e2c37a);--t:light-dark(#fbf3df,#2a2310)}
+.g-laws{--k:#0b6c9c;--c:light-dark(#0a7fb5,#62c9f2);--t:light-dark(#e2f3fb,#0c2a40)}
+.g-afm{--k:#2a4bb8;--c:light-dark(#2a4bb8,#9db2ff);--t:light-dark(#e8ecfb,#17224a)}
+.g-reg{--k:#0f726e;--c:light-dark(#0f7f7a,#5fd3c9);--t:light-dark(#e0f4f2,#0b2c2b)}
+.g-all{--k:#174a94;--c:light-dark(#0a2a5e,#b9cde8);--t:var(--ice)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 nav{position:static;padding-block:12px 10px}
 @media(min-width:900px){nav{position:sticky}}
@@ -147,7 +147,7 @@ details.hi{border-color:rgba(197,162,83,.7)}
  .row2 .seg{flex:1 1 100%}.seg button{flex:1}
 }
 
-.g-inv{--c:light-dark(#a3303c,#f2919a);--t:light-dark(#fbeaec,#3a1519)}
+.g-inv{--k:#a3303c;--c:light-dark(#a3303c,#f2919a);--t:light-dark(#fbeaec,#3a1519)}
 #off{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:light-dark(#fff4d6,#2e2610);border:1px solid var(--gold);color:var(--ink);font-size:15px}
 .gnote{color:var(--mute);font-size:15px;margin:-4px 0 14px}
 .script{background:var(--t);border:1px dashed var(--c);border-radius:10px;padding:12px 14px;margin:0 0 14px}
@@ -279,6 +279,14 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 .fab{transition:transform 250ms var(--ease-out),opacity 200ms ease}
 @media(max-width:1180px){.fab.away{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none;transition-duration:200ms}}
 @media(prefers-reduced-motion:reduce){.fab{transition:opacity 200ms ease!important}.fab.away{transform:none}}
+/* фон категорий: цветная плашка блока и полоса с кнопками под цвет выбранной категории */
+.blk h2{position:relative;overflow:hidden;isolation:isolate;min-height:84px;padding:14px 16px 26px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 30%,#061a3d))}
+.blk h2 small{color:#fff;font-size:20px;font-family:Montserrat,Inter,sans-serif}
+.blk h2 .wm{position:absolute;z-index:-1;right:38px;top:50%;width:150px;height:150px;margin-top:-75px;opacity:.16;stroke-width:1.1}
+.blk h2 .ornb{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:26px;opacity:.6}
+nav{position:relative;overflow:hidden;isolation:isolate;padding-bottom:34px;background:linear-gradient(180deg,light-dark(color-mix(in srgb,var(--k) 26%,var(--bg)),color-mix(in srgb,var(--k) 62%,var(--bg))),var(--bg))}
+@media(min-width:900px){nav{position:sticky}}
+nav .ornb{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:26px;opacity:.5}
 /* окна выезжают снизу; состояние — атрибут hidden, закрытое окно убирает visibility, а не display */
 .va{display:block}
 .va-sh,.ch{transition:transform 350ms var(--ease-drawer)}
@@ -308,7 +316,7 @@ details[open] .bgl.fbk>.ic{opacity:.05}
     <div id="today"><div><b id="tN">—</b><span>за сегодня</span></div><div><b id="wN">—</b><span>за 7 дней</span></div><div><span id="upd">Загружаю ленту…</span></div></div>
   </div>
 </header>
-<nav class="band"><div class="wrap">
+<nav class="band g-all"><svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg><div class="wrap">
   <div class="chips" id="bar" role="toolbar" aria-label="Категории"></div>
   <div class="row2"><input id="q" type="search" placeholder="Поиск: ФАТФ, крипта, указ…" aria-label="Поиск"><div class="seg" role="group" aria-label="Вид"><button id="v-day" type="button">По дням</button><button id="v-blk" type="button">По блокам</button></div></div>
 </div></nav>
@@ -383,21 +391,21 @@ function chips(){
   const c={all:items.length};for(const i of items)c[i.group]=(c[i.group]||0)+1;
   c.inv=guides.length;
   $("bar").innerHTML=[["all","Все"],...Object.entries(G),["inv","Следственные действия"]].map(([k,l])=>`<button class="chip g-${k}" data-g="${k}" aria-pressed="${grp===k}">${ico(k)}<span>${esc(l)}</span><i>${c[k]||0}</i></button>`).join("");
-  document.querySelector(".seg").hidden=grp==="inv";$("q").placeholder=grp==="inv"?"Поиск по памяткам: понятые, санкция, права…":"Поиск: ФАТФ, крипта, указ…";
+  document.querySelector("nav").className="band g-"+grp;document.querySelector(".seg").hidden=grp==="inv";$("q").placeholder=grp==="inv"?"Поиск по памяткам: понятые, санкция, права…":"Поиск: ФАТФ, крипта, указ…";
   $("v-day").setAttribute("aria-pressed",view==="day");$("v-blk").setAttribute("aria-pressed",view==="blk");
 }
 function render(){
   const ql=q.toLowerCase();
   if(grp==="inv"){
     const gs=guides.filter(g=>!ql||JSON.stringify(g).toLowerCase().includes(ql));
-    $("list").innerHTML=`<section class="blk g-inv"><h2>${ico("inv","big")}Следственные действия<small>${gs.length}</small></h2><p class="gnote">Памятки по действующей редакции УПК РК. Отмечайте выполненные шаги галочками, кнопка «Сбросить» очищает их. Перед процессуальным действием сверяйтесь с текстом кодекса по ссылке.</p>${gs.map(guide).join("")||'<p id="empty">Памятки ещё загружаются или ничего не найдено.</p>'}</section>`;
+    $("list").innerHTML=`<section class="blk g-inv"><h2>${ico("inv","big")}Следственные действия<small>${gs.length}</small>${ico("inv","wm")}<svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></h2><p class="gnote">Памятки по действующей редакции УПК РК. Отмечайте выполненные шаги галочками, кнопка «Сбросить» очищает их. Перед процессуальным действием сверяйтесь с текстом кодекса по ссылке.</p>${gs.map(guide).join("")||'<p id="empty">Памятки ещё загружаются или ничего не найдено.</p>'}</section>`;
     bindOpen();return;
   }
   const f=items.filter(i=>(grp==="all"||i.group===grp)&&(!ql||[i.title,i.summary,i.why,i.message,i.full,...(i.points||[]),...(i.quotes||[]).map(x=>x&&x.text)].join(" ").toLowerCase().includes(ql)));
   const none=`<p id="empty">${items.length?"Ничего не найдено. Измените фильтр или запрос.":"Лента пока пуста. Первые материалы появятся после ближайшего обновления."}</p>`;
   if(view==="blk"){
     const ks=Object.keys(G).filter(k=>f.some(i=>i.group===k));
-    $("list").innerHTML=ks.length?ks.map(k=>{const r=f.filter(i=>i.group===k);return `<section class="blk g-${k}"><h2>${ico(k,"big")}${esc(G[k])}<small>${r.length}</small></h2>${r.map(i=>card(i,1)).join("")}</section>`}).join(""):none;
+    $("list").innerHTML=ks.length?ks.map(k=>{const r=f.filter(i=>i.group===k);return `<section class="blk g-${k}"><h2>${ico(k,"big")}${esc(G[k])}<small>${r.length}</small>${ico(k,"wm")}<svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></h2>${r.map(i=>card(i,1)).join("")}</section>`}).join(""):none;
   }else{
     const by={};for(const i of f)(by[i.date]=by[i.date]||[]).push(i);
     const days=Object.keys(by).sort().reverse();
