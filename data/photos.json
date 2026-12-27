@@ -1,0 +1,130 @@
+{
+ "items": {
+  "2026-12-26-reg-antifrod-blokirovki": {
+   "src": "img/2026-12-26-reg-antifrod-blokirovki.jpg",
+   "stock": 449051186
+  },
+  "2026-12-25-afm-gazifikaciya-gchp": {
+   "src": "img/2026-12-25-afm-gazifikaciya-gchp.jpg",
+   "stock": 211370859
+  },
+  "2026-12-25-reg-nb-mvd-poddelnye-dokumenty": {
+   "src": "img/2026-12-25-reg-nb-mvd-poddelnye-dokumenty.jpg",
+   "stock": 484663402
+  },
+  "2026-12-24-afm-bogatyr-komir-zapchasti": {
+   "src": "img/2026-12-24-afm-bogatyr-komir-zapchasti.jpg",
+   "stock": 231408631
+  },
+  "2026-12-23-laws-ukaz-sovbez-afm": {
+   "src": "img/2026-12-23-laws-ukaz-sovbez-afm.jpg",
+   "stock": 868527652
+  },
+  "2026-12-22-reg-nb-otchet-moshennichestvo": {
+   "src": "img/2026-12-22-reg-nb-otchet-moshennichestvo.jpg",
+   "stock": 195160133
+  },
+  "2026-12-21-afm-sko-doroga-goszakup": {
+   "src": "img/2026-12-21-afm-sko-doroga-goszakup.jpg",
+   "stock": 339889033
+  },
+  "2026-12-19-afm-kriptorynok-reestr": {
+   "src": "img/2026-12-19-afm-kriptorynok-reestr.jpg",
+   "stock": 280473466
+  },
+  "2026-12-19-laws-ukaz-kiberbezopasnost-ii": {
+   "src": "img/2026-12-19-laws-ukaz-kiberbezopasnost-ii.jpg",
+   "stock": 302694158
+  },
+  "2026-12-18-nb-fincert": {
+   "src": "img/2026-12-18-nb-fincert.jpg",
+   "stock": 205414726
+  },
+  "2026-12-18-pres-afm-report": {
+   "src": "img/2026-12-18-pres-afm-report.jpg",
+   "stock": 624308665
+  },
+  "2026-12-18-pres-samruk-kasymbek": {
+   "src": "img/2026-12-18-pres-samruk-kasymbek.jpg",
+   "stock": 213264174
+  },
+  "2026-12-17-afm-kazakhmys": {
+   "src": "img/2026-12-17-afm-kazakhmys.jpg",
+   "stock": 320580850
+  },
+  "2026-12-17-arrfr-antifrod-ai": {
+   "src": "img/2026-12-17-arrfr-antifrod-ai.jpg",
+   "stock": 474151932
+  },
+  "2026-12-17-pres-mvd-saden": {
+   "src": "img/2026-12-17-pres-mvd-saden.jpg",
+   "stock": 350953641
+  },
+  "2026-12-15-laws-reestr-koshelkov": {
+   "src": "img/2026-12-15-laws-reestr-koshelkov.jpg",
+   "stock": 320258770
+  },
+  "2026-12-14-nb-limit": {
+   "src": "img/2026-12-14-nb-limit.jpg",
+   "stock": 311664379
+  },
+  "2026-12-09-afm-casino": {
+   "src": "img/2026-12-09-afm-casino.jpg",
+   "stock": 90792914
+  },
+  "2026-12-09-nb-po1": {
+   "src": "img/2026-12-09-nb-po1.jpg",
+   "stock": 409826018
+  },
+  "2026-12-07-afm-drugs": {
+   "src": "img/2026-12-07-afm-drugs.jpg",
+   "stock": 332764480
+  },
+  "2026-12-04-pres-prosecutors": {
+   "src": "img/2026-12-04-pres-prosecutors.jpg",
+   "stock": 124846258
+  },
+  "2026-12-04-ukaz-nacdoklad": {
+   "src": "img/2026-12-04-ukaz-nacdoklad.jpg",
+   "stock": 166541453
+  },
+  "2026-12-03-afm-eag": {
+   "src": "img/2026-12-03-afm-eag.jpg",
+   "stock": 402160152
+  },
+  "2026-12-01-afm-gambling": {
+   "src": "img/2026-12-01-afm-gambling.jpg",
+   "stock": 199139101
+  },
+  "2026-12-01-pres-mo": {
+   "src": "img/2026-12-01-pres-mo.jpg",
+   "stock": 231549979
+  },
+  "2026-12-01-pres-samruk": {
+   "src": "img/2026-12-01-pres-samruk.jpg",
+   "stock": 474357143
+  }
+ },
+ "spare": [
+  {
+   "src": "img/spare-366726144.jpg",
+   "stock": 366726144,
+   "words": "приговор|осужд|суд[аеу ]"
+  },
+  {
+   "src": "img/spare-478301470.jpg",
+   "stock": 478301470,
+   "words": "задерж|арест|хищен|преступ"
+  },
+  {
+   "src": "img/spare-100157622.jpg",
+   "stock": 100157622,
+   "words": "отч[её]т|итог|доклад|сведен"
+  },
+  {
+   "src": "img/spare-315841677.jpg",
+   "stock": 315841677,
+   "words": "токаев|президент|указ|закон"
+  }
+ ]
+}
