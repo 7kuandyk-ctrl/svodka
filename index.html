@@ -211,13 +211,13 @@ summary .ph{grid-column:1/-1;border-radius:10px;margin:-2px 0 10px}
 /* фото новости — почти невидимым фоном */
 details:not(.guide){position:relative;overflow:hidden;isolation:isolate}
 .bgl{position:absolute;inset:0;z-index:-1;pointer-events:none;display:block}
-.bgl img{width:100%;height:100%;object-fit:cover;opacity:.11;filter:saturate(.6)}
-.bgl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--card) 18%,color-mix(in srgb,var(--card) 55%,transparent) 70%,transparent)}
-:root:not([data-theme=light]) .bgl img{opacity:.16}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .bgl img{opacity:.11}}
-details[open] .bgl img{opacity:.07}
+
+
+
+
+
 .bgl.fbk{background:radial-gradient(120% 90% at 100% 0%,var(--t),transparent 60%)}
-.bgl.fbk::after{display:none}
+
 .bgl.fbk>.ic{position:absolute;right:-18px;top:-14px;width:140px;height:140px;color:var(--c);opacity:.10;stroke-width:1.1}
 .bgl.fbk .ornb{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px;opacity:.14}
 details[open] .bgl.fbk>.ic{opacity:.05}
@@ -308,7 +308,7 @@ nav .ornb{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:26px;op
 .t-fund{--k:#1f6b52;--c:light-dark(#1f6b52,#7fd9b6)}
 .t-pay{--k:#17629f;--c:light-dark(#17629f,#86c0f5)}
 .t-fraud,.t-crypto,.t-cyber,.t-theft,.t-build,.t-court,.t-bribe,.t-drug,.t-game,.t-sec,.t-fund,.t-pay{--t:light-dark(color-mix(in srgb,var(--k) 14%,#fff),color-mix(in srgb,var(--k) 45%,#06132b))}
-details:not(.guide) .bgl.fbk{background:linear-gradient(115deg,light-dark(color-mix(in srgb,var(--k) 7%,#fff),color-mix(in srgb,var(--k) 22%,#0b1d3d)),light-dark(color-mix(in srgb,var(--k) 30%,#fff),color-mix(in srgb,var(--k) 62%,#0b1d3d)))}
+details:not(.guide) .bgl{background:linear-gradient(115deg,light-dark(color-mix(in srgb,var(--k) 7%,#fff),color-mix(in srgb,var(--k) 22%,#0b1d3d)),light-dark(color-mix(in srgb,var(--k) 30%,#fff),color-mix(in srgb,var(--k) 62%,#0b1d3d)))}
 .bgl.fbk>.ic{opacity:.2}details[open] .bgl.fbk>.ic{opacity:.1}
 .bgl.fbk .ornb{opacity:.3}
 details:not(.guide){--mute:light-dark(#3f4d63,#c9d5e8);--sky:light-dark(var(--k),var(--c))}
@@ -316,6 +316,12 @@ details:not(.guide){--mute:light-dark(#3f4d63,#c9d5e8);--sky:light-dark(var(--k)
 details .meta .imp{background:var(--card)}
 .ph.fb{background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 35%,#061a3d))}
 .ph.fb .dm{color:#fff}
+/* фото новости: яркое, растворяется в цвете темы там, где начинается текст */
+.bgl img{position:absolute;top:0;right:0;width:46%;height:min(100%,240px);object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 45%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 45%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+.bgl .cr{position:absolute;right:10px;top:10px;max-width:40%;padding:2px 8px;border-radius:6px;font:500 13px/1.4 Inter,sans-serif;color:#fff;background:rgba(6,19,43,.72)}
+@media(min-width:601px){details:has(.bgl img) summary{padding-right:44%;min-height:150px;align-content:start}}
+@media(max-width:600px){details:has(.bgl img){padding-top:158px}
+ .bgl img{width:100%;height:168px;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}.bgl .cr{max-width:calc(100% - 20px)}}
 /* окна выезжают снизу; состояние — атрибут hidden, закрытое окно убирает visibility, а не display */
 .va{display:block}
 .va-sh,.ch{transition:transform 350ms var(--ease-drawer)}
@@ -414,7 +420,7 @@ function photo(i,force){
 }
 
 function bg(i){
-  if(okImg(i.image))return `<span class="bgl" aria-hidden="true"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bg="1"></span>`;
+  if(okImg(i.image))return `<span class="bgl" aria-hidden="true"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bg="1"><span class="cr">${esc(i.imageCredit||("Фото: "+host(i.image)))}</span></span>`;
   return `<span class="bgl fbk" aria-hidden="true">${tico(i)}<svg class="ornb" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`;
 }
 function reel(f){
