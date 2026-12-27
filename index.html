@@ -200,16 +200,17 @@ summary .ph{grid-column:1/-1;border-radius:10px;margin:-2px 0 10px}
 @media(prefers-reduced-motion:reduce){#fabR.spin .ic{animation:none}}
 
 .me{flex:none;display:flex;align-items:center;gap:14px}
-/* фигурка в шапке: готовые кадры 3D-модели, 10×8, img/figure.webp */
+/* фигурка в шапке: готовые кадры 3D-модели, по 8 в ряд, img/fig-*.webp */
 header .top{position:relative;z-index:1}
 .me{position:absolute;right:0;bottom:0}
 .fig{position:absolute;right:0;bottom:-1px;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.fig i{display:block;height:230px;aspect-ratio:2/3;background-size:1000% 800%;opacity:0;transition:opacity 300ms ease-out;filter:drop-shadow(0 0 10px rgba(143,184,226,.35))}
-.fig.on i{opacity:1}
+.fig canvas{display:block;height:230px;aspect-ratio:2/3;opacity:0;transform-origin:50% 100%;transition:opacity 300ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 0 10px rgba(143,184,226,.35))}
+.fig.on canvas{opacity:1}
+@media(prefers-reduced-motion:no-preference){.fig:active canvas{transform:scale(.97)}}
 .fig:focus-visible{outline:3px solid #5cc3ec;outline-offset:-2px;border-radius:12px}
 @media(min-width:601px){header .top{position:static}header .me{bottom:-28px}header p,header .brand{padding-right:160px}}
-@media(min-width:601px) and (max-width:900px){.fig i{height:176px}header .me{right:-14px}}
-@media(max-width:600px){header .me{position:relative;flex:none;width:66px;align-self:stretch}.fig{right:auto;left:50%;transform:translateX(-50%);bottom:-26px}.fig i{height:148px}}
+@media(min-width:601px) and (max-width:900px){.fig canvas{height:176px}header .me{right:-14px}}
+@media(max-width:600px){header .me{position:relative;flex:none;width:66px;align-self:stretch}.fig{right:auto;left:50%;transform:translateX(-50%);bottom:-26px}.fig canvas{height:148px}}
 .foot{display:flex;gap:16px;align-items:center}
 .ava{position:relative;width:76px;height:76px;border-radius:50%;flex:none;cursor:pointer;padding:3px;background:conic-gradient(from 210deg,#c5a253,#f3e2b0,#c5a253,#8a6a22,#c5a253);box-shadow:0 0 0 4px rgba(197,162,83,.15),0 8px 20px rgba(0,0,0,.35)}
 .ava:focus-within{outline:3px solid var(--sky);outline-offset:3px}
@@ -357,7 +358,7 @@ details .meta .imp{background:var(--card)}
   <div class="wrap">
     <div class="top">
       <div class="brand"><svg class="badge" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="28.6" fill="#111b40" stroke="#c5a253" stroke-width="1.6"/><path d="M0-20C5.5-16.5 11-15 17-15V-2C17 9.5 9.8 17 0 21.4C-9.8 17-17 9.5-17-2V-15C-11-15-5.5-16.5 0-20Z" fill="#1d3370" stroke="#c5a253" stroke-width="1.8" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0-11.5V11.5M-5 11.5H5M-9.5-7.5H9.5M-9.5-7.5L-13 2H-6ZM9.5-7.5L6 2H13Z"/></g><path d="M-13.4 2H-5.6A3.9 3.9 0 0 1-13.4 2ZM5.6 2H13.4A3.9 3.9 0 0 1 5.6 2Z" fill="#fff"/><circle cy="-11.8" r="1.7" fill="#c5a253"/></svg><div><h1>Личная сводка следователя</h1><span class="sub">Законодательство · глава государства · финансовый мониторинг</span></div></div>
-      <div class="me"><button class="fig" id="fig" type="button" aria-label="Фигурка следователя: помахать" title="Нажмите: помашет, пожмёт плечами или повернётся"><i></i></button></div>
+      <div class="me"><button class="fig" id="fig" type="button" aria-label="Фигурка следователя: оживить" title="Нажмите на голову, корпус или ноги"><canvas width="288" height="432" aria-hidden="true"></canvas></button></div>
     </div>
     <p>Что изменилось за день: законы и НПА, выступления главы государства, решения АФМ и финрегуляторов. Только официальные и открытые источники.</p>
     <div id="today"><div><b id="tN">—</b><span>за сегодня</span></div><div><b id="wN">—</b><span>за 7 дней</span></div><div class="upd"><span id="upd">Загружаю ленту…</span><button id="thm" type="button"><svg class="ic t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ic t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ic t-auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button></div></div>
@@ -563,20 +564,41 @@ fab.addEventListener("focusin",()=>fab.classList.remove("away"))}
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const d=$("list").querySelector(`details[data-id="${CSS.escape(b.dataset.go)}"]`);if(!d)return;d.open=true;d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 $("list").addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.bg){const l=im.closest(".bgl"),d=im.closest("details");const i=d&&items.find(x=>x.id===d.dataset.id);if(l&&i)l.outerHTML=bg({...i,image:""});return}if(im.tagName!=="IMG"||!im.dataset.fb)return;const i=items.find(x=>x.id===im.dataset.fb);if(i)im.closest(".ph").outerHTML=im.closest(".fr")?fb(i):"";},true);
 
-// фигурка: стоит и дышит, изредка машет, пожимает плечами или поворачивается; по нажатию сразу
-{const f=$("fig"),el=f.firstElementChild,C={idle:[0,16,200],wave:[16,26,70],shrug:[42,16,80],turn:[58,22,70]},Q=["wave","shrug","turn"];
-let c="idle",n=0,q=0,t=0,next=0,vis=true;const still=matchMedia("(prefers-reduced-motion: reduce)");
-const draw=k=>{el.style.backgroundPosition=(k%10)/9*100+"% "+(k/10|0)/7*100+"%"};
-const go=()=>{c=Q[q++%Q.length];n=0};
-const step=()=>{t=0;if(!vis||document.hidden||still.matches){c="idle";n=0;draw(0);return}
-  if(c==="idle"&&Date.now()>next)go();
-  draw(C[c][0]+n);const d=C[c][2];if(++n>=C[c][1]){if(c!=="idle")next=Date.now()+15000;c="idle";n=0}t=setTimeout(step,d)};
-const run=()=>{if(!t)step()};
-const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${im.src})`;f.classList.add("on");next=Date.now()+900;run();
+// фигурка: дышит, изредка машет, пишет протокол, поправляет галстук; отвечает на касание
+{const f=document.getElementById("fig"),cv=f.firstElementChild,g=cv.getContext("2d"),W=288,H=432;
+// движение: [кадров, мс на кадр]
+const C={idle:[48,110],wave:[56,48],shrug:[46,47],turn:[52,45],nod:[28,43],tie:[54,48],take:[48,43],write:[48,42],end:[64,48],lookl:[15,34],lookr:[15,34]};
+const ACT={wave:["wave"],shrug:["shrug"],turn:["turn"],nod:["nod"],tie:["tie"],protocol:["take","write","write","end"]};
+const AUTO=["wave","protocol","tie","shrug","protocol","turn"],BODY=["protocol","wave","tie","shrug"];
+const im={},still=matchMedia("(prefers-reduced-motion: reduce)");
+const load=k=>im[k]||(im[k]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i));i.onerror=()=>{delete im[k];no()};i.src=`img/fig-${k}.webp`}));
+const need=a=>Promise.all([...new Set(ACT[a]||[a])].map(load));
+let sheet,seg={k:"idle",d:1},n=0,q=[],busy=false,want=null,fast=1,hold=0,t=0,due=0,next=0,vis=true,ai=0,bi=0;
+const draw=()=>{g.clearRect(0,0,W,H);g.drawImage(sheet,n%8*W,(n/8|0)*H,W,H,0,0,W,H)};
+const set=async s=>{const i=await load(s.k);seg=s;sheet=i;n=s.d>0?0:C[s.k][0]-1};
+const start=async a=>{busy=true;try{await need(a);q=ACT[a].map(k=>({k,d:1}));await set(q.shift())}catch(e){busy=false;q=[]}};
+const after=()=>{next=Date.now()+11000+Math.random()*6000;need(AUTO[ai%AUTO.length]).catch(()=>{})};
+async function step(){t=0;
+  if(!vis||document.hidden||still.matches){q=[];want=null;busy=false;fast=1;hold=0;if(seg.k!=="idle"){try{await set({k:"idle",d:1})}catch(e){}}n=0;draw();return}
+  draw();const c=C[seg.k];let wait=c[1]/fast;n+=seg.d;
+  if(n<0||n>=c[0]){
+    if(seg.k==="idle")n=0;
+    else if(q.length){if(want&&seg.k==="write")while(q[0].k==="write")q.shift();if(seg.k[0]==="l"&&seg.d>0)wait=want?60:650;await set(q.shift())}
+    else{busy=false;fast=1;after();await set({k:"idle",d:1})}
+  }
+  if(!busy){if(want){const a=want;want=null;await start(a)}else if(Date.now()>next){const a=AUTO[ai++%AUTO.length];next=Infinity;await start(a);if(!busy)after()}}
+  const now=performance.now();due=Math.max(due+wait,now-wait);if(!t)t=setTimeout(step,Math.max(0,due-now))}
+const run=()=>{if(!t&&sheet){due=performance.now();t=setTimeout(step,0)}};
+const ask=a=>{if(still.matches)return;need(a).catch(()=>{});want=a;if(busy)fast=1.8;else n=C.idle[0]-1};
+f.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),y=e.detail?(e.clientY-r.top)/r.height:.4;ask(y<.2?"nod":y>.6?"turn":BODY[bi++%BODY.length])});
+// касание шапки: поворачивает голову в ту сторону
+f.closest("header").addEventListener("pointerdown",async e=>{if(busy||want||still.matches||e.target.closest("button,a,input"))return;
+  const r=cv.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2);if(Math.abs(dx)<r.width*.4)return;const k=dx<0?"lookl":"lookr";busy=true;
+  try{await load(k);q=[{k,d:-1}];await set({k,d:1})}catch(x){busy=false}});
+load("idle").then(i=>{sheet=i;draw();f.classList.add("on");next=Date.now()+900;load("wave").catch(()=>{});run();
   new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)run()}).observe(f);
   document.addEventListener("visibilitychange",run);still.addEventListener("change",run);
-  f.addEventListener("click",()=>{if(still.matches||c!=="idle")return;go();clearTimeout(t);step()})};
-im.onerror=()=>{f.hidden=true};im.src="img/figure.webp"}
+  setTimeout(()=>{load("lookl").catch(()=>{});load("lookr").catch(()=>{})},5000)},()=>{f.hidden=true})}
 const AV="afm-avatar";
 function showAva(d){const im=$("avaImg");if(d){im.src=d;im.hidden=false;$("ava").classList.add("has")}else{im.hidden=true;im.removeAttribute("src");$("ava").classList.remove("has")}}
 const AV0="icons/owner.jpg";let av0=null;try{av0=localStorage.getItem(AV)}catch(e){}showAva(av0||AV0);
