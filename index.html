@@ -357,7 +357,7 @@ details .meta .imp{background:var(--card)}
   <div class="row2"><input id="q" type="search" placeholder="Поиск: ФАТФ, крипта, указ…" aria-label="Поиск"><div class="seg" role="group" aria-label="Вид"><button id="v-day" type="button">По дням</button><button id="v-blk" type="button">По блокам</button></div></div>
 </div></nav>
 <main class="band" id="top-anchor"><div class="wrap"><p id="off" hidden></p></div><div class="wrap" id="list"><p id="status">Загружаю ленту…</p></div></main>
-<footer class="band" style="padding-top:38px"><svg class="orn" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="km2" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 0V-6C0-13 9-15 12-10C14-6.5 10.5-3.5 8-5.5C6.3-7 7.5-9.5 9.5-8.5M0-6C0-13-9-15-12-10C-14-6.5-10.5-3.5-8-5.5C-6.3-7-7.5-9.5-9.5-8.5" transform="translate(24 21)" fill="none" stroke="#c5a253" stroke-width="1.5" stroke-linecap="round"/><path d="M0 24.5H48" stroke="#c5a253" stroke-width="1"/><rect x="-2" y="20" width="4" height="4" transform="rotate(45 0 22)" fill="#c5a253"/><rect x="46" y="20" width="4" height="4" transform="rotate(45 48 22)" fill="#c5a253"/></pattern></defs><rect width="100%" height="100%" fill="url(#km2)"/></svg><div class="wrap"><b style="color:#e8d6a8;font-weight:600">Для личного пользования.</b> Лента обновляется автоматически раз в день. Краткая суть подготовлена с помощью ИИ по официальным публикациям: перед использованием в работе сверяйтесь с первоисточником по ссылке.</div></footer>
+<footer class="band" style="padding-top:38px"><svg class="orn" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="km2" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 0V-6C0-13 9-15 12-10C14-6.5 10.5-3.5 8-5.5C6.3-7 7.5-9.5 9.5-8.5M0-6C0-13-9-15-12-10C-14-6.5-10.5-3.5-8-5.5C-6.3-7-7.5-9.5-9.5-8.5" transform="translate(24 21)" fill="none" stroke="#c5a253" stroke-width="1.5" stroke-linecap="round"/><path d="M0 24.5H48" stroke="#c5a253" stroke-width="1"/><rect x="-2" y="20" width="4" height="4" transform="rotate(45 0 22)" fill="#c5a253"/><rect x="46" y="20" width="4" height="4" transform="rotate(45 48 22)" fill="#c5a253"/></pattern></defs><rect width="100%" height="100%" fill="url(#km2)"/></svg><div class="wrap"><b style="color:#e8d6a8;font-weight:600">Для личного пользования.</b> Лента обновляется автоматически раз в день. Краткая суть подготовлена с помощью ИИ по официальным публикациям: перед использованием в работе сверяйтесь с первоисточником по ссылке. Фото без подписи: иллюстрации из Adobe Stock, не снимки с места событий.</div></footer>
 
 <div class="fab"><button id="fabC" type="button" aria-label="Беседа с ИИ" title="Беседа с ИИ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></button><button id="fabV" type="button" aria-label="Голосовой помощник" title="Голосовой помощник"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="toTop" type="button" aria-label="Вернуться в начало" title="В начало"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="fabR" type="button" aria-label="Обновить сводку" title="Обновить сводку"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button></div><div id="ch" class="ch" hidden role="dialog" aria-modal="true" aria-labelledby="chT">
 <div class="ch-hd"><b id="chT">Беседа с ИИ<small id="chSub">Claude · учитывает сводку и памятки</small></b><button id="chNew" type="button" title="Новая беседа" aria-label="Новая беседа">⟲</button><button id="chCfg" type="button" title="Настройки" aria-label="Настройки">⚙</button><button id="chX" type="button" aria-label="Закрыть">✕</button></div>
@@ -414,6 +414,8 @@ const TP={fraud:["Мошенничество",/мошен|антифрод|др�
 const topic=i=>{const s=String(i.title||"").toLowerCase();let k="",p=1e9;for(const t in TP){const n=s.search(TP[t][1]);if(n>=0&&n<p){p=n;k=t}}return k};
 const tcls=i=>{const t=topic(i);return "g-"+esc(i.group)+(t?" t-"+t:"")};
 const tico=i=>ico(topic(i)||i.group);
+// подпись только у фото с сайта источника; про стоковые сказано один раз в подвале
+const cred=i=>{const h=host(i.image),t=i.imageCredit||(h?"Фото: "+h:"");return t?`<span class="cr">${esc(t)}</span>`:""};
 // фото новостей: data/photos.json закрепляет за каждой новостью своё; без него берётся незанятое запасное по словам
 function withPhotos(list,ph){
   const own=(ph&&ph.items)||{},free=[...((ph&&ph.spare)||[])];
@@ -421,18 +423,18 @@ function withPhotos(list,ph){
     if(okImg(i.image))continue;
     let f=own[i.id];
     if(!f){const t=(i.title+" "+i.summary).toLowerCase(),n=free.findIndex(x=>{try{return new RegExp(x.words).test(t)}catch(_){return false}});if(n>=0)f=free.splice(n,1)[0]}
-    if(f&&okImg(f.src)){i.image=f.src;i.imageCredit=f.credit||"Иллюстрация: Adobe Stock"}
+    if(f&&okImg(f.src)){i.image=f.src;i.imageCredit=f.credit||""}
   }
   return list;
 }
 function fb(i){return `<span class="ph fb"><span class="dm">${esc(host(i.url)||i.source||"")}</span><span class="bi">${tico(i)}</span></span>`}
 function photo(i,force){
-  if(okImg(i.image))return `<span class="ph"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(i.id)}"><span class="cr">${esc(i.imageCredit||("Фото: "+host(i.image)))}</span></span>`;
+  if(okImg(i.image))return `<span class="ph"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(i.id)}">${cred(i)}</span>`;
   return force?fb(i):"";
 }
 
 function bg(i){
-  if(okImg(i.image))return `<span class="bgl" aria-hidden="true"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bg="1"><span class="cr">${esc(i.imageCredit||("Фото: "+host(i.image)))}</span></span>`;
+  if(okImg(i.image))return `<span class="bgl" aria-hidden="true"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bg="1">${cred(i)}</span>`;
   return `<span class="bgl" aria-hidden="true"></span>`;
 }
 function reel(f){
