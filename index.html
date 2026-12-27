@@ -294,6 +294,28 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 nav{position:relative;overflow:hidden;isolation:isolate;padding-bottom:34px;background:linear-gradient(180deg,light-dark(color-mix(in srgb,var(--k) 26%,var(--bg)),color-mix(in srgb,var(--k) 62%,var(--bg))),var(--bg))}
 @media(min-width:900px){nav{position:sticky}}
 nav .ornb{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:26px;opacity:.5}
+/* тема новости: цвет и значок по содержанию заголовка */
+.t-fraud{--k:#b5451a;--c:light-dark(#b5451a,#ffac85)}
+.t-crypto{--k:#5b3db8;--c:light-dark(#5b3db8,#bda9ff)}
+.t-cyber{--k:#06708f;--c:light-dark(#06708f,#5fd0ee)}
+.t-theft{--k:#a02c2c;--c:light-dark(#a02c2c,#f59c94)}
+.t-build{--k:#8a5a00;--c:light-dark(#8a5a00,#f0c15c)}
+.t-court{--k:#6b4433;--c:light-dark(#6b4433,#e0b8a4)}
+.t-bribe{--k:#9c2347;--c:light-dark(#9c2347,#f79ab3)}
+.t-drug{--k:#3f6f1f;--c:light-dark(#3f6f1f,#a9d884)}
+.t-game{--k:#8e2a86;--c:light-dark(#8e2a86,#f0a0e8)}
+.t-sec{--k:#35506e;--c:light-dark(#35506e,#a9c3e0)}
+.t-fund{--k:#1f6b52;--c:light-dark(#1f6b52,#7fd9b6)}
+.t-pay{--k:#17629f;--c:light-dark(#17629f,#86c0f5)}
+.t-fraud,.t-crypto,.t-cyber,.t-theft,.t-build,.t-court,.t-bribe,.t-drug,.t-game,.t-sec,.t-fund,.t-pay{--t:light-dark(color-mix(in srgb,var(--k) 14%,#fff),color-mix(in srgb,var(--k) 45%,#06132b))}
+details:not(.guide) .bgl.fbk{background:linear-gradient(115deg,light-dark(color-mix(in srgb,var(--k) 7%,#fff),color-mix(in srgb,var(--k) 22%,#0b1d3d)),light-dark(color-mix(in srgb,var(--k) 30%,#fff),color-mix(in srgb,var(--k) 62%,#0b1d3d)))}
+.bgl.fbk>.ic{opacity:.2}details[open] .bgl.fbk>.ic{opacity:.1}
+.bgl.fbk .ornb{opacity:.3}
+details:not(.guide){--mute:light-dark(#3f4d63,#c9d5e8);--sky:light-dark(var(--k),var(--c))}
+.meta b{color:light-dark(var(--k),var(--c))}
+details .meta .imp{background:var(--card)}
+.ph.fb{background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 35%,#061a3d))}
+.ph.fb .dm{color:#fff}
 /* окна выезжают снизу; состояние — атрибут hidden, закрытое окно убирает visibility, а не display */
 .va{display:block}
 .va-sh,.ch{transition:transform 350ms var(--ease-drawer)}
@@ -360,7 +382,7 @@ nav .ornb{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:26px;op
 <script>
 {
 const G={president:"Глава государства",laws:"Законы и НПА",afm:"АФМ",reg:"Финрегуляторы"};
-const IC={president:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',laws:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',afm:'<circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4.8-4.8"/>',reg:'<path d="M3 10l9-6 9 6M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/>',all:'<path d="M4 6h16M4 12h16M4 18h10"/>',inv:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 12.5l2.4 2.4 4.6-5"/>'};
+const IC={president:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',laws:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',afm:'<circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4.8-4.8"/>',reg:'<path d="M3 10l9-6 9 6M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/>',all:'<path d="M4 6h16M4 12h16M4 18h10"/>',fraud:'<path d="M12 3.5L22 20.5H2z"/><path d="M12 10v5M12 17.8v.2"/>',crypto:'<circle cx="12" cy="12" r="9"/><path d="M9.5 7.5v9M9.5 7.5h3.7a2.2 2.2 0 0 1 0 4.5H9.5M13.4 12a2.25 2.25 0 0 1 0 4.5H9.5M11 5.8v1.7M11 16.5v1.7"/>',cyber:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 10h4v4h-4zM9 3v3.5M15 3v3.5M9 17.5V21M15 17.5V21M3 9h3.5M3 15h3.5M17.5 9H21M17.5 15H21"/>',theft:'<path d="M4 7.5h15a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 19 20H5.5A2 2 0 0 1 3.5 18V6a2 2 0 0 1 2-2H17v3.5"/><path d="M20.5 11.5H16a2.2 2.2 0 0 0 0 4.5h4.5"/>',build:'<path d="M8 3L3 21M16 3l5 18M12 4v3M12 10.5v3M12 17v3"/>',court:'<path d="M13.5 3.5l6 6M10 7l6 6M12 5l-4.5 4.5 6 6L18 11M10.5 12.5L3 20M13 21h8"/>',bribe:'<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M3 7.5l9 6.5 9-6.5"/>',drug:'<rect x="1.8" y="7.8" width="20.4" height="8.4" rx="4.2" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>',game:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01"/>',sec:'<path d="M12 3l8 3v5.5c0 4.5-3.3 8-8 9.5-4.700-1.5-8-5-8-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.600"/>',fund:'<path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2M16.5 13v.01M16.5 17v.01"/>',pay:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/>',inv:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 12.5l2.4 2.4 4.6-5"/>'};
 const ico=(k,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.all}</svg>`;
 const fmtS=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})};
 const $=id=>document.getElementById(id);
@@ -380,7 +402,12 @@ try{grp=localStorage.getItem("afm-grp")||"all";view=localStorage.getItem("afm-vi
 
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 const okImg=u=>/^https:\/\//.test(u||"");
-function fb(i){return `<span class="ph fb"><span class="dm">${esc(host(i.url)||i.source||"")}</span><span class="bi">${ico(i.group)}</span><svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`}
+// тема новости: побеждает та, чьё слово стоит в заголовке раньше; не нашли — остаётся категория
+const TP={fraud:["Мошенничество",/мошен|антифрод|дроппер|блокировк/],crypto:["Криптовалюта",/крипт|стейблкоин|цифров[а-яё]* актив/],cyber:["Киберугрозы",/кибер|дипфейк/],theft:["Хищение",/хищен|растрат/],build:["Стройка и дороги",/ремонт[а-яё]* дорог|строительств|газификац/],court:["Суд и приговор",/приговор|осужд|прокуратур/],bribe:["Коррупция",/подкуп|взят[ко]|коррупц/],drug:["Наркобизнес",/наркоб|наркош|наркот/],game:["Азартные игры",/казино|игорн|букмекер|тотализатор/],sec:["Безопасность",/минобороны|совет[а-яё]* безопасности|глав[а-яё]* мвд/],fund:["Госактивы",/самрук|госактив/],pay:["Платежи",/плат[её]ж|перевод/]};
+const topic=i=>{const s=String(i.title||"").toLowerCase();let k="",p=1e9;for(const t in TP){const n=s.search(TP[t][1]);if(n>=0&&n<p){p=n;k=t}}return k};
+const tcls=i=>{const t=topic(i);return "g-"+esc(i.group)+(t?" t-"+t:"")};
+const tico=i=>ico(topic(i)||i.group);
+function fb(i){return `<span class="ph fb"><span class="dm">${esc(host(i.url)||i.source||"")}</span><span class="bi">${tico(i)}</span><svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`}
 function photo(i,force){
   if(okImg(i.image))return `<span class="ph"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(i.id)}"><span class="cr">${esc(i.imageCredit||("Фото: "+host(i.image)))}</span></span>`;
   return force?fb(i):"";
@@ -388,11 +415,11 @@ function photo(i,force){
 
 function bg(i){
   if(okImg(i.image))return `<span class="bgl" aria-hidden="true"><img src="${esc(i.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bg="1"></span>`;
-  return `<span class="bgl fbk" aria-hidden="true">${ico(i.group)}<svg class="ornb" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`;
+  return `<span class="bgl fbk" aria-hidden="true">${tico(i)}<svg class="ornb" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg></span>`;
 }
 function reel(f){
   const r=f.slice(0,10);if(r.length<2)return "";
-  return `<section class="reel"><h2>Кадры дня</h2><div class="frames">${r.map(i=>`<button class="fr g-${esc(i.group)}" data-go="${esc(i.id)}" type="button">${photo(i,1)}<span class="cap"><b>${esc(G[i.group]||i.group)} · ${esc(fmtS(i.date))}</b><span>${esc(i.title)}</span></span></button>`).join("")}</div></section>`;
+  return `<section class="reel"><h2>Кадры дня</h2><div class="frames">${r.map(i=>`<button class="fr ${tcls(i)}" data-go="${esc(i.id)}" type="button">${photo(i,1)}<span class="cap"><b>${esc(topic(i)?TP[topic(i)][0]:G[i.group]||i.group)} · ${esc(fmtS(i.date))}</b><span>${esc(i.title)}</span></span></button>`).join("")}</div></section>`;
 }
 function chips(){
   const c={all:items.length};for(const i of items)c[i.group]=(c[i.group]||0)+1;
@@ -430,7 +457,7 @@ function card(i,showDate){
   const full=String(i.full||"").trim();
   const fullHtml=full.split(/\n\s*\n/).map(b=>b.startsWith("## ")?`<h4>${esc(b.slice(3))}</h4>`:`<p>${esc(b).replace(/\n/g,"<br>")}</p>`).join("");
   const ex=exp.has(i.id);
-  return `<details data-id="${esc(i.id)}" class="g-${esc(i.group)} ${seen[i.id]?"":"new"} ${hi?"hi":""}"${opened.has(i.id)?" open":""}><summary>${bg(i)}<span class="av">${ico(i.group)}</span><span class="meta"><b>${esc(G[i.group]||i.group)}</b>${showDate?" · "+esc(fmtS(i.date)):""}${hi?'<em class="imp">важно</em>':""}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></summary><div class="body">
+  return `<details data-id="${esc(i.id)}" class="${tcls(i)} ${seen[i.id]?"":"new"} ${hi?"hi":""}"${opened.has(i.id)?" open":""}><summary>${bg(i)}<span class="av">${tico(i)}</span><span class="meta"><b>${esc(topic(i)?TP[topic(i)][0]:G[i.group]||i.group)}</b>${topic(i)&&!showDate?" · "+esc(G[i.group]||i.group):""}${showDate?" · "+esc(fmtS(i.date)):""}${hi?'<em class="imp">важно</em>':""}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></summary><div class="body">
 ${i.message?`<div class="msg"><span class="lbl">Главный посыл</span><p>${esc(i.message)}</p></div>`:""}
 ${qs.length?`<div class="qs">${qs.map(x=>`<blockquote><p>${esc(x.text)}</p>${x.who?`<cite>${esc(x.who)}</cite>`:""}</blockquote>`).join("")}</div>`:""}
 ${i.why?`<p class="why"><b>Почему важно для АФМ:</b> ${esc(i.why)}</p>`:""}
