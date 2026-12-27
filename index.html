@@ -14,6 +14,8 @@
 <title>Личная сводка следователя</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* тема до первой отрисовки: светлая по умолчанию, auto — как на телефоне */
+try{var t=localStorage.getItem("afm-theme")||"light";if(t!=="auto")document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
 :root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);color-scheme:light dark;--bg:light-dark(#f4f8fc,#06132b);--card:light-dark(#fff,#0b1d3d);--ink:light-dark(#0d1b33,#e8eef8);--mute:light-dark(#52627a,#9fb0c9);--line:light-dark(#d9e3ef,#1b2f55);--navy:#0a2a5e;--deep:#061a3d;--sky:light-dark(#0f8fc7,#5cc3ec);--ice:light-dark(#e5f3fb,#0f2a4f);--gold:#c5a253;--goldt:light-dark(#8a6a22,#d9bb72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -279,6 +281,11 @@ details[open] .bgl.fbk>.ic{opacity:.05}
 .fab{transition:transform 250ms var(--ease-out),opacity 200ms ease}
 @media(max-width:1180px){.fab.away{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none;transition-duration:200ms}}
 @media(prefers-reduced-motion:reduce){.fab{transition:opacity 200ms ease!important}.fab.away{transform:none}}
+/* кнопка темы */
+#today .upd{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+#thm{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(197,162,83,.6);background:rgba(255,255,255,.06);color:#e8d6a8}
+#thm:focus-visible{outline:3px solid #5cc3ec;outline-offset:2px}
+#thm .ic{display:none}#thm[data-t=light] .t-light,#thm[data-t=dark] .t-dark,#thm[data-t=auto] .t-auto{display:block}
 /* фон категорий: цветная плашка блока и полоса с кнопками под цвет выбранной категории */
 .blk h2{position:relative;overflow:hidden;isolation:isolate;min-height:84px;padding:14px 16px 26px;color:#fff;background:linear-gradient(120deg,var(--k),color-mix(in srgb,var(--k) 30%,#061a3d))}
 .blk h2 small{color:#fff;font-size:20px;font-family:Montserrat,Inter,sans-serif}
@@ -313,7 +320,7 @@ nav .ornb{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:26px;op
       <div class="me"><label class="ava" id="ava" title="Фото владельца: нажмите, чтобы заменить"><input type="file" id="avaIn" accept="image/*" hidden><span class="ava-ph"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><small>Ваше фото</small></span><img id="avaImg" alt="Фото владельца" hidden></label></div>
     </div>
     <p>Что изменилось за день: законы и НПА, выступления главы государства, решения АФМ и финрегуляторов. Только официальные и открытые источники.</p>
-    <div id="today"><div><b id="tN">—</b><span>за сегодня</span></div><div><b id="wN">—</b><span>за 7 дней</span></div><div><span id="upd">Загружаю ленту…</span></div></div>
+    <div id="today"><div><b id="tN">—</b><span>за сегодня</span></div><div><b id="wN">—</b><span>за 7 дней</span></div><div class="upd"><span id="upd">Загружаю ленту…</span><button id="thm" type="button"><svg class="ic t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ic t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ic t-auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button></div></div>
   </div>
 </header>
 <nav class="band g-all"><svg class="ornb" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#km)"/></svg><div class="wrap">
@@ -485,6 +492,10 @@ const nw=n=>n%10===1&&n%100!==11?"новый материал":(n%10>=2&&n%10<=4
 $("fabR").addEventListener("click",async()=>{const b=$("fabR");if(b.classList.contains("spin"))return;b.classList.add("spin");const t0=Date.now();const r=await pull(true);await new Promise(z=>setTimeout(z,Math.max(0,700-(Date.now()-t0))));b.classList.remove("spin");
   toast(r?(r.fresh&&r.had?`Сводка обновлена: ${r.fresh} ${nw(r.fresh)}`:"Сводка обновлена, всё актуально · "+r.n+" в ленте"):"Нет сети. Показаны сохранённые данные")});
 $("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+// тема: светлая → тёмная → как на телефоне
+{const N={light:"светлая",dark:"тёмная",auto:"как на телефоне"},K=Object.keys(N),b=$("thm");let t="light";try{t=localStorage.getItem("afm-theme")||"light"}catch(_){}if(!N[t])t="light";
+const set=()=>{const R=document.documentElement;if(t==="auto")delete R.dataset.theme;else R.dataset.theme=t;b.dataset.t=t;b.title=`Тема: ${N[t]}`;b.setAttribute("aria-label",`Тема: ${N[t]}. Сменить на: ${N[K[(K.indexOf(t)+1)%3]]}`)};set();
+b.addEventListener("click",()=>{t=K[(K.indexOf(t)+1)%3];set();try{localStorage.setItem("afm-theme",t)}catch(_){}toast("Тема: "+N[t])})}
 const tt2=()=>$("toTop").classList.toggle("on",scrollY>500);addEventListener("scroll",tt2,{passive:true});tt2();
 // круглые кнопки: вниз — прячем, вверх или у начала страницы — показываем; фокус с клавиатуры их возвращает
 {const fab=document.querySelector(".fab");let y0=scrollY;
